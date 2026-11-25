@@ -121,6 +121,51 @@ Each study should:
 Backtest results are estimates under modeled execution assumptions. They are
 not exchange fills or proof of future profitability.
 
+### 3a. What the old-computer archive contributed
+
+The historical archive was inventoried (about 43,700 file entries) and
+selected trading frameworks, strategy notes, and source snapshots were
+reviewed. The archive was treated as static evidence; its programs were not
+launched as part of that review, and the inventory does not mean every file was
+audited.
+
+Useful findings carried into the current design:
+
+- A portable research-system template supplied the idea of shared evidence,
+  decision, and episode records; versioned strategy packages; metrics; and
+  fail-closed promotion checks. These concepts informed the local harness, but
+  the archived template itself is not a deployed multi-venue platform.
+- The legacy Hyperliquid bot contains separate signal, sizing, order,
+  protection, partial-exit, and position-management paths. Static inspection
+  identified ladder entries, partial exits, stop/target updates, and recovery
+  helpers. It also showed enough network and order-path complexity that the
+  old script should not be treated as one safely portable strategy or simply
+  switched to a different endpoint.
+- 1KUP/1KUP700 material yielded distinct exhaustion/mean-reversion hypotheses
+  and risk/exit rules. A deterministic, entry-disabled local candidate package
+  was built from selected rules, alongside a separate price-only research arm.
+  Neither package is a running strategy or evidence of an edge; the liquidation
+  dependent version still needs a trustworthy signal/data producer.
+- MoonDev archive research showed a more specific liquidation idea: distinguish
+  continuation after a confirmed level break from an exhaustion fade after a
+  reclaim, using flow, depth, and extension filters. The small early BTC tests
+  lost after modeled costs; a later grouped result was sparse and mixed by
+  asset. This informed a separate data/research lane, not an adopted live rule.
+- The archive includes separate research families for Polymarket order books,
+  EVM token scanning, and futures ideas. They need different contract, data,
+  settlement, and execution rules; they cannot be dropped into a perpetuals
+  adapter unchanged. The inspected files did not establish a working
+  Tradovate/NinjaTrader broker adapter.
+- Archived Brando/1KUP headline results were treated as leads, not proof. Some
+  records were scenario rows rather than independent trades, and at least one
+  positive replay branch could not be reconciled to the separately reviewed
+  fill pairs. Reported wins therefore were not used as live-performance claims.
+
+The archive work helped recover strategy ideas and safety requirements, then
+separate reusable logic from live-capable legacy code. It did not recover a
+verified, ready-to-run old bot deployment or establish that any archived
+strategy was profitable.
+
 ### 4. Forward paper trading
 
 Paper workers consume current market data and write to isolated simulated
@@ -257,4 +302,4 @@ exit behavior for that instrument.
 - Review repository history and `.gitignore` before publishing; deleting a
   secret from the current file does not remove it from Git history.
 
-Implementation details, operational records, and credentials are intentionally excluded from this overview.
+Private implementation and operational details are excluded from this overview.

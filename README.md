@@ -14,10 +14,10 @@ The current integration is Hyperliquid; other venues are future possibilities. T
 
 [Read the system architecture](ARCHITECTURE.md) for implemented components, proposed work, and their limitations. [Explore the trade-analysis workflow](TRADE-ANALYSIS.md) for CSV review, strategy grading, and examples of inconclusive or adverse tests.
 
+## Archive research
+
+Inventoried roughly 43,700 entries from an old-computer archive and reviewed selected frameworks, strategy notes, and legacy bot code as static evidence. That work informed the local research harness and separate, entry-disabled strategy candidates. The review did not audit or run every file or establish an archived strategy as profitable. See [the architecture overview](ARCHITECTURE.md#3a-what-the-old-computer-archive-contributed).
+
 ## My role
 
-Personal project involving cloud setup, command-line operations, monitoring, troubleshooting, and research with AI-assisted development. Specific code authorship and implementation details should be reviewed before making claims about them.
-
-## Scope
-
-This portfolio overview deliberately excludes credentials, account information, private access details, source code, and operational logs. It documents work in progress; it is not a deployment guide or financial advice.
+Personal project involving cloud setup, command-line operations, monitoring, troubleshooting, and research with AI-assisted development.
