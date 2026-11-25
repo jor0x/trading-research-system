@@ -5,13 +5,24 @@
 > not an operating manual, deployment recipe, performance claim, or invitation
 > to connect credentials. Verify live service state before relying on it.
 
-## Purpose
+## About this project
 
-The system is intended to let us research strategies, replay them on historical
-data, forward-test them in paper accounts, verify venue mechanics on testnet,
-and—only after independent review—consider a tightly limited live deployment.
-Strategies should be replaceable without rewriting account safety, storage, or
-venue-specific code.
+I’ve been building this as a personal project to learn more about trading
+systems, market data, cloud computing, and automation. It grew from strategy
+ideas and bot code I had saved from an older computer. I’m organizing that work
+so I can test ideas more consistently, understand where the results are weak,
+and make it easier to try a different strategy or venue later.
+
+The project brings together historical replays, simulated paper accounts,
+read-only market data, and experiments with a test exchange. The aim is to
+understand how an idea behaves and where the tools fall short before considering
+real-money use. Most current trading work is centered on Hyperliquid, while the
+design is intended to make other venues possible through separate adapters.
+Those adapters are future work unless this document says they are implemented.
+
+This is a learning and research project, not a finished trading product. Paper
+fills are simulated, old bot results need careful verification, and the
+strategy-neutral harness is still incomplete.
 
 The design is venue-neutral. Hyperliquid is the current primary crypto-perps
 integration. Other venues and market families need their own data and execution

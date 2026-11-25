@@ -1,6 +1,8 @@
 # Trading Research and Cloud Automation
 
-A personal, research-first project for exploring cryptocurrency market data, historical replay, and simulated trading. This repository presents an architecture overview, not a ready-to-run trading application.
+I’ve been working on this personal project to learn more about trading systems, market data, cloud computing, and automation. It grew from strategy ideas and bot code saved from an older computer. I’m organizing the research so I can test ideas more consistently, understand where results are weak, and explore how different systems fit together.
+
+The project brings together historical replays, simulated paper accounts, read-only market data, and testnet experiments. It’s a work in progress, not a ready-to-run trading application.
 
 ## What the project covers
 
@@ -13,6 +15,10 @@ A personal, research-first project for exploring cryptocurrency market data, his
 The current integration is Hyperliquid; other venues are future possibilities. The generic research harness does not have an enabled mainnet executor. Paper results are simulations, not verified profits or live performance.
 
 [Read the system architecture](ARCHITECTURE.md) for implemented components, proposed work, and their limitations. [Explore the trade-analysis workflow](TRADE-ANALYSIS.md) for CSV review, strategy grading, and examples of inconclusive or adverse tests.
+
+## Project timeline
+
+[Explore the project timeline](PROJECT-TIMELINE.csv) for 11 dated milestones, from historical data review and strategy research to cloud and paper-account checks. The latest operations entry is a November 23, 2026 snapshot, not a live status report.
 
 ## Archive research
 
