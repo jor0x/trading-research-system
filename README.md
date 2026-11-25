@@ -12,9 +12,11 @@ The project brings together historical replays, simulated paper accounts, read-o
 - Separating strategy ideas from risk checks, account records, and venue-specific integrations.
 - Researching testnet mechanics and recovery controls before considering any separate live system.
 
-The current integration is Hyperliquid; other venues are future possibilities. The generic research harness does not have an enabled mainnet executor. Paper results are simulations, not verified profits or live performance.
+The design aims to support venue-specific adapters, including services available to eligible U.S. users. Historical work includes Hyperliquid research and testnet experiments. No Coinbase, Gemini, Alpaca, or other new venue adapter is claimed as connected. The generic harness has no enabled mainnet executor. Paper results are simulations, not verified profits or live performance.
 
 [Read the system architecture](ARCHITECTURE.md) for implemented components, proposed work, and their limitations. [Explore the trade-analysis workflow](TRADE-ANALYSIS.md) for CSV review, strategy grading, and examples of inconclusive or adverse tests.
+
+[Explore potential U.S. platform APIs](US-PLATFORM-RESEARCH.md), with current integration status and New York considerations.
 
 ## Project timeline
 

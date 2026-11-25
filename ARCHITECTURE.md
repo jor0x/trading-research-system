@@ -24,9 +24,7 @@ This is a learning and research project, not a finished trading product. Paper
 fills are simulated, old bot results need careful verification, and the
 strategy-neutral harness is still incomplete.
 
-The design is venue-neutral. Hyperliquid is the current primary crypto-perps
-integration. Other venues and market families need their own data and execution
-adapters; naming a platform here does not mean it is currently connected.
+The design is venue-neutral and intended to accommodate venue-specific adapters. Hyperliquid has been the primary historical crypto-perpetuals research integration. Other venues and market families, including U.S. platforms, need their own data and execution adapters; naming a platform does not mean it is connected or available to a particular user. See [U.S. platform research](US-PLATFORM-RESEARCH.md).
 
 ## System at a glance
 
