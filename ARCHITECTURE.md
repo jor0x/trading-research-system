@@ -269,7 +269,7 @@ Operational requirements for a durable deployment:
 - Secret storage outside source control and narrowly scoped venue permissions.
 - Disk-retention policy, backups, capacity alerts, and restore drills.
 - Health checks for process age, feed age, database errors, open exposure, and
-  watchdog freshness—not process-running status alone.
+  watchdog freshness, rather than process-running status alone.
 - Controlled service rollout, version/hash record, restart/recovery checks, and
   a documented rollback procedure.
 
