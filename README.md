@@ -1,22 +1,36 @@
 # Trading Research and Cloud Automation
 
-I’ve been working on this personal project to learn more about trading systems, market data, cloud computing, and automation. It grew from strategy ideas and bot code saved from an older computer. I’m organizing the research so I can test ideas more consistently, understand where results are weak, and explore how different systems fit together.
+I’ve been working on this personal project to learn more about trading research, Linux operations, cloud services, and automation. It grew from strategy ideas and code I had saved from an older computer. I’m organizing what I found so I can test ideas more carefully, understand where results are weak, and learn how a research system is operated.
 
-The project brings together historical replays, simulated paper accounts, read-only market data, and testnet experiments. It’s a work in progress, not a ready-to-run trading application.
+The project brings together market-data collection, historical replays, simulated paper accounts, and test-environment experiments. It is a work in progress, not a ready-to-run trading application.
 
-## Linux and security operations
+## What I’ve worked on
 
-I use a Linux workstation and SSH to administer a cloud-hosted research environment, inspect services and logs, and troubleshoot data collection. The commands below are examples using placeholders, not a live server address or a claim that the demonstration service is installed.
+- Collecting and reviewing Bitcoin and Ether market data.
+- Reviewing timestamped trade records and evaluating Python strategies with historical replay and forward paper accounts.
+- Running research services on a cloud Linux server and checking their health and logs.
+- Keeping strategy research, risk checks, account records, and execution integrations as separate concerns.
+- Exploring how to test execution mechanics safely before considering any independent live system.
+
+## Linux and service monitoring
+
+I use a Linux workstation and SSH to administer a cloud-hosted research environment, inspect services and logs, and troubleshoot data collection. The commands below are examples with placeholders; they do not identify a live server address or claim a particular service is installed.
 
 ```bash
-# On the workstation: connect with an authorized key
+# Connect from the workstation using an authorized SSH key
 ssh -i ~/.ssh/YOUR_KEY USER@YOUR_HOST
 
-# On the server: check a known service and its recent logs
+# On the server, check a service and review recent logs
 systemctl status YOUR_SERVICE --no-pager
 journalctl -u YOUR_SERVICE -n 50 --utc --no-pager
 
-# Check storage and memory
+# Follow new service log lines live; press Ctrl+C to stop viewing
+journalctl -fu YOUR_SERVICE --utc
+
+# Or follow an application log file, if its path is verified
+tail -F /path/to/application.log
+
+# Check disk and memory
 df -h /
 free -h
 
@@ -24,30 +38,18 @@ free -h
 exit
 ```
 
-The [operations and cybersecurity notes](SECURITY-OPERATIONS.md) explain a safe demo service, why these commands matter, and resume-ready descriptions. Stopping a service is not the same as canceling orders or closing positions.
+Following logs only displays new output; pressing Ctrl+C stops the viewer, not the service. Log output can help show service activity and troubleshooting, but it does not by itself prove a trade settled or that an account was profitable. The [operations and security notes](SECURITY-OPERATIONS.md) explain the examples and their limits.
 
-## What the project covers
+## Research approach
 
-- Collecting and reviewing Bitcoin and Ether market data.
-- Analyzing historical trade CSV files and evaluating Python-based strategies with historical replay and forward paper accounts.
-- Operating Ubuntu-based research services on AWS Lightsail, with logs and monitoring.
-- Separating strategy ideas from risk checks, account records, and venue-specific integrations.
-- Researching testnet mechanics and recovery controls before considering any separate live system.
+A strategy idea needs explicit rules before it can be compared fairly. Historical tests and paper accounts can help find bugs and evaluate behavior, but results depend on data quality, assumptions, costs, and sample size. Simulated results are not verified live performance.
 
-The design aims to support venue-specific adapters, including services available to eligible U.S. users. Historical work includes Hyperliquid research and testnet experiments. No Coinbase, Gemini, Alpaca, or other new venue adapter is claimed as connected. The generic harness has no enabled mainnet executor. Paper results are simulations, not verified profits or live performance.
+The system is intended to keep research separate from risk controls and any provider-specific execution. Different services have different authentication, market data, order behavior, and recovery requirements. No new venue integration or enabled mainnet executor is claimed here.
 
-[Read the system architecture](ARCHITECTURE.md) for implemented components, proposed work, and their limitations. [Explore the trade-analysis workflow](TRADE-ANALYSIS.md) for CSV review, strategy grading, and examples of inconclusive or adverse tests.
+## Project documents
 
-[Explore potential U.S. platform APIs](US-PLATFORM-RESEARCH.md), with current integration status and New York considerations.
-
-## Project timeline
-
-[Explore the project timeline](PROJECT-TIMELINE.csv) for 11 dated milestones, from historical data review and strategy research to cloud and paper-account checks. The latest operations entry is a November 23, 2026 snapshot, not a live status report.
-
-## Archive research
-
-Inventoried roughly 43,700 entries from an old-computer archive and reviewed selected frameworks, strategy notes, and legacy bot code as static evidence. That work informed the local research harness and separate, entry-disabled strategy candidates. The review did not audit or run every file or establish an archived strategy as profitable. See [the architecture overview](ARCHITECTURE.md#3a-what-the-old-computer-archive-contributed).
-
-## My role
-
-Personal project involving cloud setup, command-line operations, monitoring, troubleshooting, and research with AI-assisted development.
+- [Architecture](ARCHITECTURE.md) — the research and system components.
+- [Project timeline](PROJECT-TIMELINE.csv) — a high-level record of project phases.
+- [Trade analysis](TRADE-ANALYSIS.md) — interpretation and limitations of historical trade records.
+- [Security and operations](SECURITY-OPERATIONS.md) — Linux, service, and monitoring notes.
+- [Platform API research](US-PLATFORM-RESEARCH.md) — general research notes on data and API integration considerations.
