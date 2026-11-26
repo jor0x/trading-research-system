@@ -1,33 +1,41 @@
 # Trading Research and Cloud Automation
 
-I’ve been working on this personal project to learn more about trading research, Linux operations, cloud services, and automation. It grew from strategy ideas and code I had saved from an older computer. I’m organizing what I found so I can test ideas more carefully, understand where results are weak, and learn how a research system is operated.
+I’ve been working on this as a personal project to learn more about trading research, Linux, cloud services, and automation. I started with strategy ideas and bot code I had saved from an older computer. Now I’m organizing the work and trying to get better at testing ideas and being honest about what the records can prove.
 
-The project brings together market-data collection, historical replays, simulated paper accounts, and test-environment experiments. It is a work in progress, not a ready-to-run trading application.
+I’ve collected market data, reviewed historical fills, run strategy replays, and compared simulated paper accounts. I also use a Linux workstation and a cloud server for research services and monitoring. This is still a work in progress, not a ready-to-run trading product.
+
+## A note on an older trading record
+
+One saved execution export shows cumulative recorded P&L rising to **+$3,009.82**, then falling to **+$1,455.62** after two large losses and intervening entry fees. I calculated the running total from zero at the first row because the export does not give me a reliable starting account balance.
+
+That total is **not** an account balance, equity curve, or return on capital. The file also doesn’t identify the strategy behind every fill or provide a complete funding history. I show the losses with the run-up because they matter to the story. The [trade analysis](TRADE-ANALYSIS.md) explains how I reviewed the records and what is still uncertain.
 
 ## What I’ve worked on
 
 - Collecting and reviewing Bitcoin and Ether market data.
-- Reviewing timestamped trade records and evaluating Python strategies with historical replay and forward paper accounts.
+- Reviewing timestamped trade records and testing rule-based strategies with historical replay and forward paper accounts.
 - Running research services on a cloud Linux server and checking their health and logs.
-- Keeping strategy research, risk checks, account records, and execution integrations as separate concerns.
-- Exploring how to test execution mechanics safely before considering any independent live system.
+- Keeping strategy research separate from risk checks, account records, and provider-specific execution work.
+- Exploring how to test execution mechanics safely before considering any separate live system.
+
+I treat backtests and paper results as modeled evidence. They depend on data quality, assumptions, costs, and sample size; they don’t establish future or live performance.
 
 ## Linux and service monitoring
 
-I use a Linux workstation and SSH to administer a cloud-hosted research environment, inspect services and logs, and troubleshoot data collection. The commands below are examples with placeholders; they do not identify a live server address or claim a particular service is installed.
+I use SSH to administer the research environment, check services, and inspect logs. These commands use placeholders; they don’t reveal a server address or claim that a particular service is currently running.
 
 ```bash
-# Connect from the workstation using an authorized SSH key
+# Connect from the workstation with an authorized SSH key
 ssh -i ~/.ssh/YOUR_KEY USER@YOUR_HOST
 
-# On the server, check a service and review recent logs
+# On the server, check a service and its recent logs
 systemctl status YOUR_SERVICE --no-pager
 journalctl -u YOUR_SERVICE -n 50 --utc --no-pager
 
-# Follow new service log lines live; press Ctrl+C to stop viewing
+# Watch new service log lines; Ctrl+C stops viewing, not the service
 journalctl -fu YOUR_SERVICE --utc
 
-# Or follow an application log file, if its path is verified
+# Or follow an application log after verifying its path
 tail -F /path/to/application.log
 
 # Check disk and memory
@@ -38,18 +46,12 @@ free -h
 exit
 ```
 
-Following logs only displays new output; pressing Ctrl+C stops the viewer, not the service. Log output can help show service activity and troubleshooting, but it does not by itself prove a trade settled or that an account was profitable. The [operations and security notes](SECURITY-OPERATIONS.md) explain the examples and their limits.
+The [security and operations notes](SECURITY-OPERATIONS.md) explain these examples. Following logs shows what a process writes; it doesn’t by itself prove a transaction settled or that the account made money.
 
-## Research approach
+## More about the project
 
-A strategy idea needs explicit rules before it can be compared fairly. Historical tests and paper accounts can help find bugs and evaluate behavior, but results depend on data quality, assumptions, costs, and sample size. Simulated results are not verified live performance.
-
-The system is intended to keep research separate from risk controls and any provider-specific execution. Different services have different authentication, market data, order behavior, and recovery requirements. No new venue integration or enabled mainnet executor is claimed here.
-
-## Project documents
-
-- [Architecture](ARCHITECTURE.md) — the research and system components.
-- [Project timeline](PROJECT-TIMELINE.csv) — a high-level record of project phases.
-- [Trade analysis](TRADE-ANALYSIS.md) — interpretation and limitations of historical trade records.
-- [Security and operations](SECURITY-OPERATIONS.md) — Linux, service, and monitoring notes.
-- [Platform API research](US-PLATFORM-RESEARCH.md) — general research notes on data and API integration considerations.
+- [Architecture](ARCHITECTURE.md) — how I think about the system and where the pieces are still incomplete.
+- [Project timeline](PROJECT-TIMELINE.csv) — dated milestones and historical snapshots.
+- [Trade analysis](TRADE-ANALYSIS.md) — how I review records, tests, and uncertainty.
+- [Security and operations](SECURITY-OPERATIONS.md) — Linux service and monitoring notes.
+- [Platform API research](US-PLATFORM-RESEARCH.md) — general adapter requirements and market categories.
