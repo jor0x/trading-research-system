@@ -4,6 +4,28 @@ I’ve been working on this personal project to learn more about trading systems
 
 The project brings together historical replays, simulated paper accounts, read-only market data, and testnet experiments. It’s a work in progress, not a ready-to-run trading application.
 
+## Linux and security operations
+
+I use a Linux workstation and SSH to administer a cloud-hosted research environment, inspect services and logs, and troubleshoot data collection. The commands below are examples using placeholders, not a live server address or a claim that the demonstration service is installed.
+
+```bash
+# On the workstation: connect with an authorized key
+ssh -i ~/.ssh/YOUR_KEY USER@YOUR_HOST
+
+# On the server: check a known service and its recent logs
+systemctl status YOUR_SERVICE --no-pager
+journalctl -u YOUR_SERVICE -n 50 --utc --no-pager
+
+# Check storage and memory
+df -h /
+free -h
+
+# End the SSH session
+exit
+```
+
+The [operations and cybersecurity notes](SECURITY-OPERATIONS.md) explain a safe demo service, why these commands matter, and resume-ready descriptions. Stopping a service is not the same as canceling orders or closing positions.
+
 ## What the project covers
 
 - Collecting and reviewing Bitcoin and Ether market data.
