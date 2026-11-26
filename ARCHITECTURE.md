@@ -1,4 +1,4 @@
-# Multi-Platform Trading Research System
+# Trading Research System
 
 > **Public architecture overview.** This document describes the design and
 > current implementation boundaries of a research-first trading system. It is
@@ -16,15 +16,21 @@ and make it easier to try a different strategy or venue later.
 The project brings together historical replays, simulated paper accounts,
 read-only market data, and experiments with a test exchange. The aim is to
 understand how an idea behaves and where the tools fall short before considering
-real-money use. Most current trading work is centered on Hyperliquid, while the
-design is intended to make other venues possible through separate adapters.
-Those adapters are future work unless this document says they are implemented.
+real-money use. Historical experiments used a crypto-perpetuals environment.
+Provider, account, and order identifiers are omitted from this portfolio. The
+provider-neutral design is intended to be adaptable to APIs available to U.S.
+users, but each connector and end-to-end integration must be implemented and
+validated separately. This document does not claim a U.S. provider integration
+has been tested. Broader integrations remain future work unless this document
+says they are implemented.
 
 This is a learning and research project, not a finished trading product. Paper
 fills are simulated, old bot results need careful verification, and the
 strategy-neutral harness is still incomplete.
 
-The design is venue-neutral and intended to accommodate venue-specific adapters. Hyperliquid has been the primary historical crypto-perpetuals research integration. Other venues and market families, including U.S. platforms, need their own data and execution adapters; naming a platform does not mean it is connected or available to a particular user. See [U.S. platform research](US-PLATFORM-RESEARCH.md).
+The design is provider-neutral and intended to accommodate separate adapters
+for different markets and environments. Each integration needs its own data,
+execution, reconciliation, and recovery work. See [U.S. platform API research](US-PLATFORM-RESEARCH.md).
 
 ## System at a glance
 
@@ -86,12 +92,11 @@ should retain at least:
 - Original source reference or payload hash, units, and data-quality flags.
 - Feed gaps, staleness, reconnects, and parser errors.
 
-Current data tooling includes read-only Hyperliquid market/account observation,
-BTC/ETH candle and funding collection, and a separately labeled Binance
-liquidation-context recorder. The liquidation recorder is a proxy feed, not
-Hyperliquid liquidation truth; an empty event table is not proof that no events
-occurred. Validate subscription and frame-level health before using it in a
-strategy.
+Current data tooling includes read-only market/account observation, crypto
+candle and funding collection, and a separately labeled external liquidation-
+context recorder. The liquidation recorder is a proxy feed, not venue-level
+liquidation truth; an empty event table is not proof that no events occurred.
+Validate subscription and frame-level health before using it in a strategy.
 
 Paper and research records are kept separate from exchange account fills.
 Unattributed manual activity must not be counted as bot performance.
@@ -144,7 +149,7 @@ Useful findings carried into the current design:
   decision, and episode records; versioned strategy packages; metrics; and
   fail-closed promotion checks. These concepts informed the local harness, but
   the archived template itself is not a deployed multi-venue platform.
-- The legacy Hyperliquid bot contains separate signal, sizing, order,
+- A legacy bot for a specific venue contains separate signal, sizing, order,
   protection, partial-exit, and position-management paths. Static inspection
   identified ladder entries, partial exits, stop/target updates, and recovery
   helpers. It also showed enough network and order-path complexity that the
@@ -160,11 +165,11 @@ Useful findings carried into the current design:
   reclaim, using flow, depth, and extension filters. The small early BTC tests
   lost after modeled costs; a later grouped result was sparse and mixed by
   asset. This informed a separate data/research lane, not an adopted live rule.
-- The archive includes separate research families for Polymarket order books,
-  EVM token scanning, and futures ideas. They need different contract, data,
-  settlement, and execution rules; they cannot be dropped into a perpetuals
-  adapter unchanged. The inspected files did not establish a working
-  Tradovate/NinjaTrader broker adapter.
+- The archive includes separate research families for event-contract order
+  books, EVM token scanning, and futures ideas. They need different contract,
+  data, settlement, and execution rules; they cannot be dropped into a
+  perpetuals adapter unchanged. The inspected files did not establish a
+  working futures broker adapter.
 - Archived Brando/1KUP headline results were treated as leads, not proof. Some
   records were scenario rows rather than independent trades, and at least one
   positive replay branch could not be reconciled to the separately reviewed
@@ -218,18 +223,18 @@ Current implementation status:
 
 | Capability | Status |
 |---|---|
-| Hyperliquid public market/account observer | Implemented; read-only |
+| Public market/account observer | Implemented for the research environment; read-only |
 | Historical replays and cost-analysis scripts | Implemented across separate research lanes |
 | Brando paper accounts and forward workers | Implemented; simulated execution |
 | Strategy-neutral contracts and local risk/journal foundation | Implemented locally; partial integration |
-| Brando-derived Hyperliquid testnet sender/recovery path | Specialized code exists; the generic harness is not installed as its owner |
+| Strategy-specific test-environment sender/recovery path | Specialized code exists; the generic harness is not installed as its owner |
 | Generic adapter for another venue | Interface/design only; implement and validate separately |
 | Mainnet adapter in the new harness | Unavailable; mainnet mode fails closed |
 | Universal multi-strategy/multi-symbol account allocator | Not implemented |
 
-Alpaca paper trading, Tradovate/NinjaTrader futures, and Polymarket CLOB are
-possible future adapter projects. None should be described as connected until
-its adapter, account reconciliation, and end-to-end test evidence exist.
+Equities paper trading, futures, and event-contract markets are possible future
+adapter projects. None should be described as connected until its adapter,
+account reconciliation, and end-to-end test evidence exist.
 
 ### 7. Stops, ownership, and recovery
 
