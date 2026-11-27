@@ -104,14 +104,13 @@ Unattributed manual activity must not be counted as bot performance.
 ### 3. Backtest and replay harnesses
 
 The workspace contains strategy-specific historical replays, cost audits, and
-chronological train/validation/holdout studies. Examples include Brando-derived
-level/retest research, sweep-and-reclaim, session breakout, Turtle-style
+chronological train/validation/holdout studies. Examples include level/retest research, sweep-and-reclaim, session breakout, Turtle-style
 breakout, and price-exhaustion variants. These are separate studies with their
 own data and assumptions; they do not all use one interchangeable simulator.
 
 A local strategy-harness foundation provides versioned manifests, evidence and
 decision contracts, trade plans, risk admission, a durable journal, and a
-Brando paper bridge. The strategy interface is designed around
+paper-execution bridge. The strategy interface is designed around
 `decide(evidence) -> Decision`; every decision should cite its source evidence,
 and every entry plan should carry immutable strategy identity and hash,
 venue/market family, symbol, side, entry, stop, targets, and expiry.
@@ -160,20 +159,21 @@ Useful findings carried into the current design:
   was built from selected rules, alongside a separate price-only research arm.
   Neither package is a running strategy or evidence of an edge; the liquidation
   dependent version still needs a trustworthy signal/data producer.
-- MoonDev archive research showed a more specific liquidation idea: distinguish
-  continuation after a confirmed level break from an exhaustion fade after a
-  reclaim, using flow, depth, and extension filters. The small early BTC tests
-  lost after modeled costs; a later grouped result was sparse and mixed by
-  asset. This informed a separate data/research lane, not an adopted live rule.
+- Archived liquidation research compared continuation after a confirmed level
+  break with exhaustion fades after a reclaim, using flow, depth, and extension
+  filters. Early BTC tests lost after modeled costs; a later grouped result was
+  sparse and mixed by asset. This informed a separate data/research lane, not an
+  adopted live rule.
 - The archive includes separate research families for event-contract order
   books, EVM token scanning, and futures ideas. They need different contract,
   data, settlement, and execution rules; they cannot be dropped into a
   perpetuals adapter unchanged. The inspected files did not establish a
   working futures broker adapter.
-- Archived Brando/1KUP headline results were treated as leads, not proof. Some
-  records were scenario rows rather than independent trades, and at least one
-  positive replay branch could not be reconciled to the separately reviewed
-  fill pairs. Reported wins therefore were not used as live-performance claims.
+- Historical headline results, including results associated with the
+  1KUP/1KUP700 work, were treated as leads, not proof. Some records were
+  scenario rows rather than independent trades, and at least one positive replay
+  branch could not be reconciled to the separately reviewed fill pairs. Reported
+  wins therefore were not used as live-performance claims.
 
 The archive work helped recover strategy ideas and safety requirements, then
 separate reusable logic from live-capable legacy code. It did not recover a
@@ -184,7 +184,7 @@ strategy was profitable.
 
 Paper workers consume current market data and write to isolated simulated
 accounts. They model orders, partial fills, fees, funding, stops, targets, and
-marks. Current Brando-derived paper arms include separate control, Hold-4h, and
+marks. Current paper arms include separate control, Hold-4h, and
 fast variants. Their balances must not be confused with a real exchange
 balance; modeled queue position and fill probability remain uncertain.
 
@@ -225,7 +225,7 @@ Current implementation status:
 |---|---|
 | Public market/account observer | Implemented for the research environment; read-only |
 | Historical replays and cost-analysis scripts | Implemented across separate research lanes |
-| Brando paper accounts and forward workers | Implemented; simulated execution |
+| Strategy paper accounts and forward workers | Implemented; simulated execution |
 | Strategy-neutral contracts and local risk/journal foundation | Implemented locally; partial integration |
 | Strategy-specific test-environment sender/recovery path | Specialized code exists; the generic harness is not installed as its owner |
 | Generic adapter for another venue | Interface/design only; implement and validate separately |
