@@ -12,13 +12,9 @@ I use Python scripts and CSV files to review old trade records, market data, and
 
 A report is a snapshot, not automatically a complete account ledger. I keep paper trades, historical simulations, and recorded fills separate. If a field is missing or records do not match, I call that out instead of guessing.
 
-## My 1KUP/1KUP700 run
+## Historical run example
 
-I ran my 1KUP/1KUP700 Python bot during the historical run shown in the saved execution export. This is the only bot I ran long enough to produce that sustained profitable period. The export does not tag each fill with a strategy ID, but I know which bot I was running from my own use of it.
-
-The export starts with saved history on January 24, 2026. I remember the account starting in the hundreds. I began with 20x leverage and later raised it to 40x. The surviving export does not establish the exact opening balance or the date I changed leverage, so I describe those details as approximate.
-
-When I add the recorded P&L rows in order, the total reaches **+$3,009.82** before the two large losses and ends this sequence at **+$1,455.62**. There are 116 chronological fill events, not 116 separate completed trades. Those totals describe the recorded P&L sequence. They do not provide a precise account balance, full equity curve, or return on capital because the export does not include the verified opening balance and all account cashflows.
+I use the saved 1KUP/1KUP700 execution export to show how I review event-level P&L, fees, and drawdown. The [case study](HISTORICAL-RUN-CASE-STUDY.md) includes the anonymized event CSV and explains what the records can and cannot establish.
 
 ## Evaluation workflow
 
@@ -43,4 +39,4 @@ Another fixed Bitcoin range-breakout screen showed a small positive gross move b
 - **Failed a specific test:** did not meet that test's criteria.
 - **Needs independent validation:** a candidate requires further testing on new data.
 
-I do not present these results as a current account balance, a fully reconciled trading return, or a guarantee. I keep private trade exports, account identifiers, credentials, and server logs out of this portfolio.
+I keep private trade exports, account identifiers, credentials, and server logs out of this portfolio. Simulated results are labeled as simulations, and incomplete records stay marked as incomplete.

@@ -1,9 +1,6 @@
 # Trading Research System
 
-> **Public architecture overview.** This document describes the design and
-> current implementation boundaries of a research-first trading system. It is
-> not an operating manual, deployment recipe, performance claim, or invitation
-> to connect credentials. Verify live service state before relying on it.
+This page explains how I organize the trading research, what I have built, and what is still only a plan.
 
 ## About this project
 
@@ -14,23 +11,17 @@ so I can test ideas more consistently, understand where the results are weak,
 and make it easier to try a different strategy or venue later.
 
 The project brings together historical replays, simulated paper accounts,
-read-only market data, and experiments with a test exchange. The aim is to
-understand how an idea behaves and where the tools fall short before considering
-real-money use. Historical experiments used a crypto-perpetuals environment.
-Provider, account, and order identifiers are omitted from this portfolio. The
-provider-neutral design is intended to be adaptable to APIs available to U.S.
-users, but each connector and end-to-end integration must be implemented and
-validated separately. This document does not claim a U.S. provider integration
-has been tested. Broader integrations remain future work unless this document
-says they are implemented.
+read-only market data, and test-exchange experiments. My hands-on trading work
+used crypto perpetuals; I keep provider, account, and order details private.
+Other market integrations are future work. Each one would need its own data,
+order, account-reconciliation, and recovery code.
 
 This is a learning and research project, not a finished trading product. Paper
 fills are simulated, old bot results need careful verification, and the
 strategy-neutral harness is still incomplete.
 
-The design is provider-neutral and intended to accommodate separate adapters
-for different markets and environments. Each integration needs its own data,
-execution, reconciliation, and recovery work. See [U.S. platform API research](US-PLATFORM-RESEARCH.md).
+The [platform integration notes](US-PLATFORM-RESEARCH.md) describe what a
+new connector would need to handle.
 
 ## System at a glance
 
@@ -72,13 +63,10 @@ into explicit, versioned rules before it is evaluated: market, symbols,
 timeframe, inputs, entry condition, invalidation/stop, exits, sizing assumptions,
 and expiry behavior.
 
-Hermes is an optional research/operator assistant in the local AI-toolkit
-workflow. It can summarize permitted sources, inspect a connected browser when
-available, extract candidate rules, and draft reports. Its output is untrusted
-research evidence: preserve source links, timestamps, and uncertainty; have a
-human verify chart levels and trade rules. Hermes is not the trading engine,
-venue adapter, risk owner, or order signer. Scheduled or unattended research
-must be explicitly configured and should begin report-only.
+I sometimes use Hermes as a research assistant to summarize sources, inspect a
+connected browser, and draft reports. I check source links, timestamps, chart
+levels, and trade rules before using its output. It does not place trades or
+make the system's risk decisions. Any scheduled research starts report-only.
 
 ### 2. Market data and evidence
 
@@ -104,21 +92,21 @@ Unattributed manual activity must not be counted as bot performance.
 ### 3. Backtest and replay harnesses
 
 The workspace contains strategy-specific historical replays, cost audits, and
-chronological train/validation/holdout studies. Examples include level/retest research, sweep-and-reclaim, session breakout, Turtle-style
-breakout, and price-exhaustion variants. These are separate studies with their
-own data and assumptions; they do not all use one interchangeable simulator.
+chronological train/validation/holdout studies. The tested rule families include
+level/retest, sweep-and-reclaim, session breakout, trend breakout, and
+price-exhaustion variants. These are separate studies with their own data and
+assumptions; they do not all use one interchangeable simulator.
 
 A local strategy-harness foundation provides versioned manifests, evidence and
-decision contracts, trade plans, risk admission, a durable journal, and a
-paper-execution bridge. The strategy interface is designed around
+decision contracts, trade plans, risk admission, a durable journal, and an
+isolated paper-execution bridge. The strategy interface is designed around
 `decide(evidence) -> Decision`; every decision should cite its source evidence,
 and every entry plan should carry immutable strategy identity and hash,
 venue/market family, symbol, side, entry, stop, targets, and expiry.
 
-This is a foundation, not yet a single command that reproduces every existing
-backtest or transfers any strategy to every venue. Existing replay tools and
-paper services still have different schemas and assumptions. Unifying them
-requires explicit input/output adapters and parity checks.
+Existing replay tools and paper services still use different data formats and
+fill assumptions. Adapters and comparison checks are needed before one runner
+can reproduce all of them.
 
 Each study should:
 
@@ -134,58 +122,51 @@ Each study should:
 Backtest results are estimates under modeled execution assumptions. They are
 not exchange fills or proof of future profitability.
 
-### 3a. What the old-computer archive contributed
+### 3a. Historical code and strategy research
 
-The historical archive was inventoried (about 43,700 file entries) and
-selected trading frameworks, strategy notes, and source snapshots were
-reviewed. The archive was treated as static evidence; its programs were not
-launched as part of that review, and the inventory does not mean every file was
+I inventoried about 43,700 entries from an old-computer archive and reviewed
+selected code and design notes as static evidence. I did not launch archived
+programs during that review, and the inventory does not mean every file was
 audited.
 
-Useful findings carried into the current design:
+The technical findings carried into the current design are:
 
-- A portable research-system template supplied the idea of shared evidence,
-  decision, and episode records; versioned strategy packages; metrics; and
-  fail-closed promotion checks. These concepts informed the local harness, but
-  the archived template itself is not a deployed multi-venue platform.
-- A legacy bot for a specific venue contains separate signal, sizing, order,
-  protection, partial-exit, and position-management paths. Static inspection
-  identified ladder entries, partial exits, stop/target updates, and recovery
-  helpers. It also showed enough network and order-path complexity that the
-  old script should not be treated as one safely portable strategy or simply
-  switched to a different endpoint.
-- 1KUP/1KUP700 material yielded distinct exhaustion/mean-reversion hypotheses
-  and risk/exit rules. A deterministic, entry-disabled local candidate package
-  was built from selected rules, alongside a separate price-only research arm.
-  Neither package is a running strategy or evidence of an edge; the liquidation
-  dependent version still needs a trustworthy signal/data producer.
-- Archived liquidation research compared continuation after a confirmed level
-  break with exhaustion fades after a reclaim, using flow, depth, and extension
-  filters. Early BTC tests lost after modeled costs; a later grouped result was
-  sparse and mixed by asset. This informed a separate data/research lane, not an
-  adopted live rule.
-- The archive includes separate research families for event-contract order
-  books, EVM token scanning, and futures ideas. They need different contract,
-  data, settlement, and execution rules; they cannot be dropped into a
-  perpetuals adapter unchanged. The inspected files did not establish a
-  working futures broker adapter.
-- Historical headline results, including results associated with the
-  1KUP/1KUP700 work, were treated as leads, not proof. Some records were
-  scenario rows rather than independent trades, and at least one positive replay
-  branch could not be reconciled to the separately reviewed fill pairs. Reported
-  wins therefore were not used as live-performance claims.
+- The research design separates evidence, decisions, and trade episodes; it
+  uses versioned strategy packages, explicit metrics, and fail-closed promotion
+  checks. The local harness is partial and is not a deployed multi-venue
+  platform.
+- Historical Python execution code separated signal generation, sizing, order
+  placement, protection, partial exits, and position management. The order and
+  recovery paths are venue-specific and cannot safely be moved to another API
+  by changing an endpoint.
+- The 1KUP/1KUP700 bot work led to distinct exhaustion/mean-reversion and
+  price-only research candidates. A deterministic, entry-disabled package was
+  built for each rule set. Neither is a running strategy or evidence of an edge;
+  the liquidation-dependent candidate still needs a reliable signal producer.
+- A separate liquidation/flow research lane tests two hypotheses: continuation
+  after a confirmed level break and exhaustion after a reclaim. The candidate
+  uses flow, depth, and price-extension filters. Early BTC tests lost after
+  modeled costs; a later grouped result was sparse and mixed by asset. No live
+  rule was adopted.
+- Other research families cover event-contract order books, EVM token scanning,
+  and futures. They need distinct contract, data, settlement, and execution
+  rules; they cannot be dropped into a perpetuals adapter unchanged. A working
+  futures broker adapter was not found in the archive.
+- Archived performance summaries were treated as exploratory. Some rows were
+  scenarios rather than independent trades, and one positive replay branch
+  could not be reconciled with the separately reviewed fill pairs. I do not use
+  those results as live-performance claims.
 
-The archive work helped recover strategy ideas and safety requirements, then
-separate reusable logic from live-capable legacy code. It did not recover a
-verified, ready-to-run old bot deployment or establish that any archived
-strategy was profitable.
+I used this review to separate reusable strategy ideas from venue-specific
+execution code. I have not turned the archived bot into a running strategy in
+the new harness.
 
 ### 4. Forward paper trading
 
 Paper workers consume current market data and write to isolated simulated
 accounts. They model orders, partial fills, fees, funding, stops, targets, and
-marks. Current paper arms include separate control, Hold-4h, and
-fast variants. Their balances must not be confused with a real exchange
+marks. Current paper arms include separate control, fixed four-hour hold, and
+fast-exit variants. Their balances must not be confused with a real exchange
 balance; modeled queue position and fill probability remain uncertain.
 
 Paper reports should distinguish:
@@ -259,11 +240,11 @@ the generic harness has not proven a universal stop/cancel/flatten workflow.
 
 ### 8. AWS operations and observability
 
-AWS Lightsail currently hosts Ubuntu-based market observers, paper workers,
-research jobs, and systemd/PM2 process supervision. Services are separated by
-function and write status/evidence to bounded local stores. Watchdogs report
-service, data, account, and stop-file conditions. Deployment and restart events
-must be recorded because they can create gaps in forward data.
+I use AWS Lightsail for Ubuntu-based market observers, paper workers, and
+research jobs supervised by systemd or PM2. Services have separate roles and
+write status and research records to local stores. Watchdogs report service,
+data, account, and stop-file conditions. Restarts can create gaps in the data,
+so I record them when reviewing a study.
 
 Operational requirements for a durable deployment:
 

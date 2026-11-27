@@ -1,12 +1,12 @@
-# U.S. platform API research
+# Platform integration notes
 
-This page describes generic integration areas for a research system intended to be adaptable to APIs available to U.S. users. It does not identify any provider, imply a connected account, or claim that a particular product or API is available to every user.
+I want to keep strategy rules separate from the code that talks to a particular market platform. That makes the research easier to adapt, but it does not make a new connection work automatically. Each adapter needs its own market data, orders, fills, fees, account checks, and recovery behavior.
 
-| Market area | Work an adapter would need | Project status |
+| Market | What an adapter needs to handle | Where my project is |
 |---|---|---|
-| Digital assets | Market data, order lifecycle, fees, funding, precision rules, account reconciliation, and recovery | Historical research exists; provider details are intentionally omitted |
-| Equities | Market data, sessions, order types, corporate actions, paper/live separation, and account reconciliation | Candidate for future research; no U.S. provider integration is claimed as tested |
-| Futures | Contract calendars, rolls, tick values, margin, sessions, market data, and order reconciliation | Candidate for future research; no U.S. provider integration is claimed as tested |
-| Event contracts | Contract definitions, liquidity, settlement, and position accounting | Research category only; no provider integration is claimed as tested |
+| Digital assets | Price data, order lifecycle, fees, funding, sizing rules, and account reconciliation | Historical research and test-environment experiments; platform details are kept private |
+| Equities | Market sessions, order types, corporate actions, paper/live separation, and account reconciliation | Future research; no adapter built here |
+| Futures | Contract calendars, rolls, tick values, margin, sessions, and order reconciliation | Future research; no adapter built here |
+| Event contracts | Contract definitions, liquidity, settlement, and position accounting | Research idea only |
 
-The strategy and risk layers are designed to be separate from provider-specific execution. That makes adaptation possible in principle; it does not mean an adapter already works. Each provider and product would require current eligibility review, implementation, paper testing, and end-to-end validation before any operational claim.
+The shared strategy and risk code is a starting point. A platform connection would still need to be built and checked end to end before I could say it works.

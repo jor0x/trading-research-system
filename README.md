@@ -1,18 +1,18 @@
 # Trading Research and Cloud Automation
 
-I’ve been working on this personal project to learn more about trading systems, market data, cloud computing, and automation. I used Python for my 1KUP/1KUP700 trading bot and for later research and replay tools. I’m organizing the work so I can test ideas more carefully and understand where the results are weak.
+I started this personal project to organize the Python trading bot work I had done and learn more about market data, replay testing, and running research services in the cloud. I built and ran the 1KUP/1KUP700 bot, then used Python to review its saved fills and test separate strategy ideas.
 
-The project brings together historical replays, simulated paper accounts, read-only market data, and testnet experiments. It’s a work in progress, not a ready-to-run trading application.
+I use it for historical replays, simulated paper accounts, read-only market data, and testnet experiments. Some parts are research or paper tools; this is not a ready-to-run trading application.
 
 ## My 1KUP/1KUP700 bot run
 
-This is the only bot I ran long enough to produce a sustained profitable run like this. The saved execution export shows cumulative recorded P&L reaching **+$3,009.82**, then dropping to **+$1,455.62** after two large losses and the entry fees between them.
+This is the only bot I ran long enough to produce a sustained profitable run. Its saved execution export shows cumulative recorded P&L reaching **+$3,009.82**, then falling to **+$1,455.62** after two large losses and the entry fees between them. Those are P&L totals, not an account balance.
 
-I remember starting with an account balance in the hundreds. I began at 20x leverage and later raised it to 40x. The exact opening balance and the date I changed leverage are not recorded clearly enough for me to give exact figures. The export also does not show a complete account equity curve or all account cashflows, so the cumulative P&L is not the account balance or return on capital. I know this was my 1KUP/1KUP700 bot from running it, although the export does not label every fill with a strategy ID. I show the run-up and both losses together.
+I remember starting with a balance in the hundreds, using 20x leverage, and later raising it to 40x. The export does not pin down the exact opening balance or when I changed leverage. I know which bot I was running, though the export itself does not attach a strategy ID to every fill. I show the run-up and both losses together.
 
 ## Linux and security operations
 
-I use a Linux workstation and SSH to administer a cloud-hosted research environment, inspect services and logs, and troubleshoot data collection. The commands below are examples using placeholders, not a live server address or a claim that the demonstration service is installed.
+I use SSH and Linux tools to check my cloud research processes, logs, and storage. The host, service, and process names below are placeholders.
 
 ```bash
 # On the workstation: connect with an authorized key
@@ -33,6 +33,15 @@ pm2 monit
 # Stop only the named PM2 process after confirming it is safe to stop
 pm2 stop PROCESS_NAME
 
+# For a process not managed by PM2 or systemd, inspect its PID first
+ps -eo pid,ppid,user,%cpu,%mem,etime,comm --sort=-%mem | head -20
+ps -fp PID
+pstree -sp PID
+
+# Ask the verified process to exit cleanly, then check whether it stopped
+kill -TERM PID
+ps -p PID -o pid,ppid,user,stat,comm
+
 # Or follow a verified application log file, including after log rotation
 tail -F /path/to/application.log
 
@@ -44,9 +53,9 @@ free -h
 exit
 ```
 
-The [operations and cybersecurity notes](SECURITY-OPERATIONS.md) explain these checks and the process controls I used. I used PM2 to inspect running processes and stop specific ones when they were consuming resources. `pm2 stop PROCESS_NAME` stops that process but leaves its entry in PM2. Stopping a service is not the same as canceling orders or closing positions.
+The [operations notes](SECURITY-OPERATIONS.md) explain these commands. For a PM2 or systemd process, I stop it through its manager so it does not restart automatically. For an unmanaged process, I check the PID and ask it to stop with `kill -TERM` before considering `kill -KILL PID` as a last resort. Stopping a process does not cancel exchange orders or close positions.
 
-Use a real service name or log path only after verifying it on the system. The saved execution export documents the profitable 1KUP/1KUP700 run described above; the PM2 and service logs helped me monitor the processes around that work. Sanitize account identifiers and transaction details before sharing output.
+I used PM2 to inspect workers and stop processes that were using resources. I check service names and log paths before using them, and remove account or transaction details before sharing output.
 
 ## What the project covers
 
@@ -56,20 +65,22 @@ Use a real service name or log path only after verifying it on the system. The s
 - Separating strategy ideas from risk checks, account records, and venue-specific integrations.
 - Researching testnet mechanics and recovery controls before considering any separate live system.
 
-The system separates strategy research from market-data and execution adapters. Each provider needs its own connector and end-to-end validation. I leave provider and account details out of this portfolio. The generic harness has no enabled live executor. Paper results are simulations, not verified live performance.
+The project keeps strategy research separate from market-data and execution code. I leave provider and account names private. The generic harness has no live executor; paper results are simulations.
 
 [Read the system architecture](ARCHITECTURE.md) for implemented components, proposed work, and their limitations. [Explore the trade-analysis workflow](TRADE-ANALYSIS.md) for CSV review, strategy grading, and examples of inconclusive or adverse tests. [Review the anonymized historical run case study](HISTORICAL-RUN-CASE-STUDY.md) for a redacted P&L run-up and drawdown from saved execution records.
 
-[Explore the platform API research](US-PLATFORM-API-RESEARCH.md) for general adapter requirements and market categories.
+[Read the platform integration notes](US-PLATFORM-RESEARCH.md) for the work a new adapter would need.
 
 ## Project timeline
 
 [Explore the project timeline](PROJECT-TIMELINE.csv) for 11 dated milestones, from historical data review and strategy research to cloud and paper-account checks. The latest operations entry is a November 23, 2026 snapshot, not a live status report.
 
-## Archive research
+## Strategy research
 
-Inventoried roughly 43,700 entries from an old-computer archive and reviewed selected frameworks, strategy notes, and legacy bot code as static evidence. That work informed the local research harness and separate, entry-disabled strategy candidates. The review did not audit or run every file or establish an archived strategy as profitable. See [the architecture overview](ARCHITECTURE.md#3a-what-the-old-computer-archive-contributed).
+I describe strategy candidates by their mechanics: level retests, sweep-and-reclaim, session and trend breakouts, price exhaustion, mean reversion, and liquidation-flow ideas. I use Python replays and paper studies to review selected rules. Some candidates remain entry-disabled because their signal data or validation is incomplete.
+
+I reviewed selected Python code and research notes from an old-computer archive containing roughly 43,700 entries. I did not run archived programs during that review.
 
 ## My role
 
-I set up and monitor the research environment, review the strategy records, and use AI-assisted development as one of my tools. I can explain the decisions and the limits of the results myself.
+I set up and monitor the research environment, review the strategy records, and build tools to make the results easier to inspect. I can walk through what each part does and where its evidence comes from.
