@@ -73,11 +73,11 @@ The project keeps strategy research separate from market-data and execution code
 
 ## Project timeline
 
-[Explore the project timeline](PROJECT-TIMELINE.csv) for 11 dated milestones, from historical data review and strategy research to cloud and paper-account checks. The latest operations entry is a November 23, 2026 snapshot, not a live status report.
+[Explore the project timeline](PROJECT-TIMELINE.csv) for 11 dated milestones, from historical data review and strategy research to cloud and paper account checks. The latest operations entry is a November 23, 2026 snapshot, not a live status report.
 
 ## Strategy research
 
-I describe strategy candidates by their mechanics: level retests, sweep-and-reclaim, session and trend breakouts, price exhaustion, mean reversion, and liquidation-flow ideas. I use Python replays and paper studies to review selected rules. Some candidates remain entry-disabled because their signal data or validation is incomplete.
+I describe strategy candidates by their mechanics: level retests, sweep and reclaim, session and trend breakouts, price exhaustion, mean reversion, and liquidation flow ideas. I use Python replays and paper studies to review selected rules. Some candidates remain entry-disabled because their signal data or validation is incomplete.
 
 I reviewed selected Python code and research notes from an old-computer archive containing roughly 43,700 entries. I did not run archived programs during that review.
 
